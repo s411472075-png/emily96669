@@ -5,21 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>陳冠樺 Emily Chen | Portfolio</title>
     <style>
-        /* 1. 配色與變數定義 */
+        /* 1. 配色與變數定義 (淡紅、淡綠可愛風格) */
         :root {
-            --ocean-blue: #0077b6;      
-            --gardenia-yellow: #f7d08a;  
-            --bg-base: #e9ecef;         
-            --text-dark: #023e8a;
-            --grid-line: rgba(0, 119, 182, 0.15);
+            --accent-pink: #ffb6c1;       /* 淡粉紅 */
+            --accent-green: #dcedc1;      /* 淡綠色 */
+            --bg-base: #fff9fa;           /* 極淺的粉白底色 */
+            --text-dark: #5c4d4d;         /* 柔和的深咖啡/深灰色字體 */
+            --dot-color: rgba(255, 182, 193, 0.4); /* 粉紅點點 */
+            
+            /* 利用 Data URI 畫一隻簡單可愛的 Q版小倉鼠 (純CSS引用，不改動您的HTML) */
+            --hamster-icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><ellipse cx="50" cy="65" rx="35" ry="30" fill="%23ffe0e6" /><circle cx="50" cy="35" r="25" fill="%23ffe0e6" /><circle cx="30" cy="15" r="10" fill="%23ffe0e6" /><circle cx="70" cy="15" r="10" fill="%23ffe0e6" /><circle cx="40" cy="35" r="4" fill="%235c4d4d" /><circle cx="60" cy="35" r="4" fill="%235c4d4d" /><circle cx="50" cy="42" r="2" fill="%235c4d4d" /><circle cx="35" cy="45" r="5" fill="%23ff99aa" opacity="0.8" /><circle cx="65" cy="45" r="5" fill="%23ff99aa" opacity="0.8" /></svg>');
         }
 
-        /* 2. 字體設定：標楷體 */
+        /* 2. 字體設定：改為較圓潤可愛的無襯線字體 */
         * { 
             margin: 0; 
             padding: 0; 
             box-sizing: border-box; 
-            font-family: "DFKai-SB", "BiauKai", "標楷體", "KaiTi", serif; 
+            font-family: "Nunito", "Quicksand", "Microsoft JhengHei", sans-serif; 
         }
 
         body {
@@ -29,35 +32,32 @@
             line-height: 1.6;
         }
 
-        /* Y2K 動態背景層 */
+        /* 可愛點點動態背景層 (沿用您原本的 class，只改樣式) */
         .y2k-canvas {
             position: fixed;
             top: 0; left: 0;
             width: 100vw; height: 100vh;
             z-index: -2;
-            background-image: 
-                linear-gradient(var(--grid-line) 1px, transparent 1px),
-                linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-            background-size: 50px 50px;
-            transform: perspective(500px) rotateX(60deg);
-            transform-origin: bottom;
-            animation: gridFlow 15s linear infinite;
+            background-image: radial-gradient(var(--dot-color) 2px, transparent 2px);
+            background-size: 30px 30px;
+            animation: dotFlow 20s linear infinite;
         }
 
-        @keyframes gridFlow {
+        @keyframes dotFlow {
             0% { background-position: 0 0; }
-            100% { background-position: 0 500px; }
+            100% { background-position: 0 300px; }
         }
 
+        /* 柔和的光暈效果 (沿用您原本的 class，改成淡綠色光暈) */
         .glow-blob {
             position: fixed;
             width: 400px; height: 400px;
-            background: var(--gardenia-yellow);
+            background: var(--accent-green);
             filter: blur(120px);
             border-radius: 50%;
             z-index: -1;
-            bottom: -100px; left: -50px;
-            opacity: 0.5;
+            bottom: -50px; right: -50px;
+            opacity: 0.6;
         }
 
         .container { max-width: 900px; margin: 0 auto; padding: 0 2rem; }
@@ -67,20 +67,36 @@
             position: fixed;
             top: 20px; left: 50%;
             transform: translateX(-50%);
-            background: rgba(255, 255, 255, 0.8);
+            background: rgba(255, 255, 255, 0.9);
             backdrop-filter: blur(10px);
-            border: 2px solid var(--ocean-blue);
+            border: 2.5px solid var(--accent-green);
             border-radius: 50px;
             padding: 8px 30px;
             z-index: 1000;
-            box-shadow: 0 8px 20px rgba(0, 119, 182, 0.1);
+            box-shadow: 0 8px 20px rgba(220, 237, 193, 0.5);
+            display: flex;
+            align-items: center;
+        }
+
+        /* 導覽列旁邊的小倉鼠 */
+        .navbar::before {
+            content: '';
+            display: inline-block;
+            width: 25px;
+            height: 25px;
+            background-image: var(--hamster-icon);
+            background-size: contain;
+            background-repeat: no-repeat;
+            margin-right: 15px;
         }
 
         .nav-links { list-style: none; display: flex; gap: 2rem; }
         .nav-links a { 
-            text-decoration: none; color: var(--ocean-blue); 
+            text-decoration: none; color: var(--text-dark); 
             font-weight: bold; font-size: 1rem;
+            transition: 0.2s;
         }
+        .nav-links a:hover { color: #ff8fa3; }
 
         /* Hero Section */
         .hero {
@@ -90,10 +106,29 @@
             position: relative;
         }
 
+        /* 首頁大倉鼠 */
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 10%;
+            right: 10%;
+            width: 120px;
+            height: 120px;
+            background-image: var(--hamster-icon);
+            background-size: contain;
+            background-repeat: no-repeat;
+            animation: bounce 3s infinite ease-in-out;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
         .name {
             font-size: clamp(2.5rem, 8vw, 4rem);
-            color: var(--ocean-blue);
-            text-shadow: 4px 4px 0px var(--gardenia-yellow);
+            color: #ff8fa3; /* 較深的粉紅 */
+            text-shadow: 3px 3px 0px var(--accent-green);
             letter-spacing: 2px;
         }
 
@@ -108,11 +143,12 @@
         .tagline {
             font-size: 1.4rem;
             margin: 2.5rem 0;
-            background: var(--gardenia-yellow);
+            background: var(--accent-green);
+            color: var(--text-dark);
             display: inline-block;
             padding: 8px 18px;
-            border-radius: 4px;
-            box-shadow: 5px 5px 0px var(--ocean-blue);
+            border-radius: 12px;
+            box-shadow: 4px 4px 0px var(--accent-pink);
         }
 
         .hero-btns { display: flex; gap: 1rem; }
@@ -123,49 +159,103 @@
             text-decoration: none;
             font-weight: bold;
             transition: 0.2s;
-            border: 2.5px solid var(--ocean-blue);
+            border: 2.5px solid #ff8fa3;
         }
 
-        .btn-primary { background: var(--ocean-blue); color: white; box-shadow: 4px 4px 0px var(--gardenia-yellow); }
-        .btn-outline { background: white; color: var(--ocean-blue); }
+        .btn-primary { background: #ff8fa3; color: white; box-shadow: 4px 4px 0px var(--accent-green); }
+        .btn-primary:hover { transform: translateY(-3px); }
+        .btn-outline { background: white; color: #ff8fa3; }
+        .btn-outline:hover { background: #fff0f3; }
 
         /* About Section */
-        .section { padding: 100px 0; }
+        .section { padding: 100px 0; position: relative; }
         .section-title { 
             font-size: 2.2rem; margin-bottom: 2.5rem; 
-            color: var(--ocean-blue); 
-            border-bottom: 5px solid var(--gardenia-yellow);
+            color: var(--text-dark); 
+            border-bottom: 5px solid var(--accent-pink);
             display: inline-block;
         }
 
         .about-content {
-            background: rgba(255, 255, 255, 0.6);
+            background: rgba(255, 255, 255, 0.85);
             padding: 2.5rem;
             border-radius: 30px;
-            border: 2.5px solid var(--ocean-blue);
+            border: 3px dashed var(--accent-pink);
             backdrop-filter: blur(8px);
-            box-shadow: 15px 15px 0px var(--gardenia-yellow);
+            box-shadow: 10px 10px 0px var(--accent-green);
             font-size: 1.25rem;
+            position: relative;
+        }
+
+        /* 關於我板塊上的倉鼠 */
+        .about-content::after {
+            content: '';
+            position: absolute;
+            top: -40px;
+            right: -20px;
+            width: 70px;
+            height: 70px;
+            background-image: var(--hamster-icon);
+            background-size: contain;
+            background-repeat: no-repeat;
+            transform: rotate(15deg);
         }
 
         .skills-tags { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.6rem; }
         .tag {
-            background: var(--ocean-blue);
-            color: var(--gardenia-yellow);
-            padding: 6px 18px;
+            background: var(--accent-green);
+            color: var(--text-dark);
+            padding: 8px 20px;
             border-radius: 50px;
-            font-size: 0.9rem;
+            font-size: 0.95rem;
+            font-weight: bold;
+            box-shadow: 2px 2px 0 var(--accent-pink);
+        }
+
+        /* Skills 區塊 */
+        .skills-grid {
+            position: relative;
+        }
+        
+        .skill-category h3 {
+            color: #ff8fa3;
+            margin-bottom: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
         }
 
         /* Contact Section */
-        .contact-links { display: flex; gap: 2rem; font-weight: bold; }
+        .contact-links { display: flex; gap: 2rem; font-weight: bold; position: relative; }
         .contact-item { 
-            color: var(--ocean-blue); text-decoration: none; 
-            padding: 6px 15px; border: 2px solid var(--ocean-blue);
-            background: white; box-shadow: 4px 4px 0 var(--gardenia-yellow);
+            color: var(--text-dark); text-decoration: none; 
+            padding: 8px 20px; border: 2.5px solid var(--accent-green);
+            background: white; box-shadow: 4px 4px 0 var(--accent-pink);
+            border-radius: 12px;
+            transition: 0.2s;
+        }
+        .contact-item:hover {
+            transform: translateY(-3px);
         }
 
-        .footer { text-align: center; padding: 4rem; opacity: 0.6; color: var(--ocean-blue); }
+        /* 聯絡區塊的倉鼠 */
+        .contact-links::before {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            left: 20%;
+            width: 60px;
+            height: 60px;
+            background-image: var(--hamster-icon);
+            background-size: contain;
+            background-repeat: no-repeat;
+        }
+
+        .footer { text-align: center; padding: 4rem; opacity: 0.7; color: var(--text-dark); }
     </style>
 </head>
 <body>
